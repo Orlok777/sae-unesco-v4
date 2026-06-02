@@ -1,0 +1,26 @@
+/* theme_clair.css - a charger apres mcn_style.css sur les sous-pages */
+
+:root {
+  /* on remplace les fonds par du blanc casse et blanc pur */
+  --mcn-bg-main: #f4f1ea;     
+  --mcn-bg-accent: #ffffff;   
+  
+  /* on remplace les textes clairs par du gris fonce pour la lisibilite */
+  --mcn-white: #222222;       
+  --mcn-text-muted: #555555;  
+}
+
+/* on ajoute une petite ombre sur les cartes pour les detacher du fond clair */
+.mcn-card {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* on force le texte des boutons en blanc pour qu il ressorte sur le orange */
+.mcn-button {
+  color: #ffffff; 
+}
+
+/* on passe les titres h3 en orange car le jaune sur fond blanc est illisible */
+h3 { 
+  color: var(--mcn-orange); 
+}

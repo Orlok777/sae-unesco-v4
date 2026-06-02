@@ -1,0 +1,154 @@
+/* on force le theme clair pour toute la page histoire */
+:root {
+    --mcn-bg-main: #f4f1ea !important;     
+    --mcn-bg-accent: #ffffff !important;   
+    --mcn-white: #222222 !important;       
+    --mcn-text-muted: #555555 !important;
+    --mcn-orange: #b7410e !important;  
+}
+
+body {
+    background-color: var(--mcn-bg-main) !important;
+    color: var(--mcn-text-muted) !important;
+}
+
+/* style de la page histoire */
+.history-container {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.history-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.history-header h1 {
+    font-size: 2.5rem;
+    color: var(--mcn-white);
+    margin-bottom: 10px;
+}
+
+.text-orange {
+    color: var(--mcn-orange);
+}
+
+.text-yellow {
+    color: #b7410e; /* mis en orange pour rester lisible sur fond clair */
+}
+
+.italic {
+    font-style: italic;
+}
+
+.mcn-transition {
+    height: 3px;
+    width: 60px;
+    background-color: var(--mcn-orange);
+    margin: 20px auto;
+}
+
+.content-section {
+    margin-bottom: 60px;
+}
+
+.flex-align-center {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.badge-date {
+    background-color: var(--mcn-orange);
+    color: #ffffff;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.reversement-flex {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.reversement-main {
+    flex: 2;
+}
+
+.reversement-sidebar {
+    flex: 1;
+    background-color: var(--mcn-bg-accent);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.reversement-sidebar h3 {
+    color: var(--mcn-orange);
+}
+
+.grid-2-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+/* blocs d informations eclaircis */
+.info-box {
+    background-color: #ffffff; 
+    color: #555555; 
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); 
+}
+
+.info-box h3.text-orange {
+    color: #b7410e !important;
+    margin-top: 0;
+}
+
+.grid-3-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.status-card {
+    background-color: var(--mcn-bg-accent);
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.status-card h4 {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--mcn-white);
+}
+
+.status-label {
+    display: inline-block;
+    background-color: var(--mcn-orange);
+    color: #ffffff;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+/* responsive pour mobiles */
+@media (max-width: 768px) {
+    .reversement-flex {
+        flex-direction: column;
+    }
+    .grid-2-cols, .grid-3-cols {
+        grid-template-columns: 1fr;
+    }
+}

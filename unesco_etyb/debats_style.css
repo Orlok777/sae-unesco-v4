@@ -1,0 +1,215 @@
+/* on force le theme clair pour la page des debats */
+:root {
+    --mcn-bg-main: #f4f1ea;     
+    --mcn-bg-accent: #ffffff;   
+    --mcn-white: #222222;       
+    --mcn-text-muted: #555555;
+    --mcn-orange: #b7410e;  
+}
+
+/* styles specifiques - page debat et controverse */
+
+.debats-container {
+    padding: 60px 0 100px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.debats-header h1 {
+    color: var(--mcn-orange);
+    margin-bottom: 20px;
+}
+
+.separator-line {
+    height: 2px;
+    background-color: var(--mcn-orange);
+    width: 100%;
+    margin: 30px 0 60px 0;
+}
+
+.debat-section {
+    display: flex;
+    gap: 50px;
+    margin-bottom: 70px;
+    align-items: flex-start;
+}
+
+.debat-content {
+    flex: 1.2;
+}
+
+.debat-image {
+    flex: 0.8;
+}
+
+/* effet visuel au survol des images */
+.debat-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    border-radius: 5px;
+}
+
+.debat-image img:hover {
+    transform: scale(1.03);
+    filter: brightness(1.1);
+}
+
+.debat-title {
+    color: var(--mcn-orange);
+    border-left: none;
+    padding-left: 0;
+    margin-top: 0;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    min-height: 30px; /* evite que le titre saute pendant la machine a ecrire */
+}
+
+.debat-title.title-white {
+    color: var(--mcn-white);
+}
+
+.badge-number {
+    background-color: var(--mcn-orange);
+    color: #ffffff;
+    width: 24px; 
+    height: 24px;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 15px;
+    flex-shrink: 0;
+    margin-top: 0;
+}
+
+.debat-content p {
+    text-align: justify;
+}
+
+.bold-text {
+    font-weight: 700;
+}
+
+.section-no-image .debat-content {
+    max-width: 850px;
+}
+
+.section-indented .debat-content {
+    max-width: 850px;
+    margin-left: 47px; 
+}
+
+/* style du lightbox (agrandissement des images) */
+#lightbox {
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+#lightbox.active {
+    display: flex;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border: 3px solid var(--mcn-bg-accent);
+    border-radius: 5px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* styles des citations dynamiques */
+.citation-box {
+    margin: 60px auto;
+    max-width: 800px;
+    padding: 30px;
+    background-color: var(--mcn-bg-accent);
+    border-left: 4px solid #cccccc;
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.citation-box p {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--mcn-text-muted);
+    margin-bottom: 15px;
+    transition: color 0.4s ease;
+}
+
+.citation-author {
+    display: block;
+    text-align: right;
+    font-weight: bold;
+    color: var(--mcn-orange);
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.4s ease;
+}
+
+.citation-box:hover {
+    border-left-color: var(--mcn-orange);
+    transform: translateX(15px);
+}
+
+.citation-box:hover p {
+    color: var(--mcn-white);
+}
+
+.citation-box:hover .citation-author {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* style du curseur clignotant pour la machine a ecrire */
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1.1rem;
+    background-color: var(--mcn-orange);
+    animation: blink 0.8s infinite;
+    margin-left: 5px;
+    vertical-align: bottom;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* responsive */
+@media (max-width: 850px) {
+    .debat-section {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .reverse-mobile {
+        flex-direction: column-reverse;
+    }
+
+    .section-indented .debat-content {
+        margin-left: 0;
+    }
+}

@@ -1,0 +1,157 @@
+/* on force les anciennes variables a utiliser le theme clair */
+:root {
+    --bg-color: #f4f1ea;       /* fond blanc casse */
+    --sidebar-bg: #f4f1ea;
+    --accent-orange: #b7410e;  /* rouge gres */
+    --text-grey: #555555;      /* gris moyen pour les textes */
+    --text-white: #222222;     /* gris fonce pour les titres clairs */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-grey);
+    overflow-x: hidden;
+}
+
+/* animation d immersion */
+.hidden-scroll {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 60px;
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.main-category {
+    background-color: var(--accent-orange);
+    color: #ffffff; /* le texte reste blanc sur le fond orange */
+    padding: 15px 20px;
+    font-family: "Dyno", sans-serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+    clip-path: polygon(0% 0%, 90% 0%, 100% 100%, 0% 100%);
+    margin-bottom: 40px;
+}
+
+.sidebar h3 { 
+    font-size: 0.9em; 
+    letter-spacing: 1px; 
+    color: var(--text-white); 
+    font-family: "Dyno", sans-serif;
+}
+
+.stats-list p { 
+    border-left: 2px solid var(--accent-orange); 
+    padding-left: 10px; 
+    margin: 10px 0; 
+}
+
+.orange-title { 
+    color: var(--accent-orange); 
+    margin-top: 0; 
+    font-size: 1.8rem;
+    font-family: "Dyno", sans-serif;
+}
+
+.intro-text, .materials-text {
+    margin-bottom: 50px;
+}
+
+.intro-text p, .materials-text p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
+
+/* section des architectes */
+.fundamental-architects { 
+    padding: 80px 40px; 
+    border-top: 1px solid #ddd; 
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-divider-title { 
+    color: var(--accent-orange); 
+    font-size: 2.5em; 
+    margin-bottom: 80px; 
+    text-align: center;
+    font-family: "Dyno", sans-serif;
+}
+
+.architect-block { 
+    display: flex; 
+    gap: 60px; 
+    margin-bottom: 100px; 
+    align-items: center; 
+    min-height: 50vh; 
+}
+
+.architect-block .info { 
+    flex: 1; 
+    padding: 20px;
+}
+
+.architect-block .info h3 {
+    font-family: "Dyno", sans-serif;
+}
+
+.architect-block .info p {
+    font-size: 1.2rem;
+}
+
+.architect-block .portrait {
+    flex: 1;
+    height: 60vh;
+    background-color: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.architect-block .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transition: transform 0.5s ease;
+}
+
+.architect-block:hover .portrait img {
+    transform: scale(1.05);
+}
+
+.architect-block:first-of-type .portrait img {
+    object-fit: contain;
+    background-color: #ffffff; 
+}
+
+/* responsive */
+@media (max-width: 900px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .architect-block {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .architect-block .portrait {
+        width: 100%;
+        height: 40vh;
+    }
+}

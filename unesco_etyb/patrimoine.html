@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCN - Taj Mahal - Patrimoine et Conservation</title>
+    <link rel="stylesheet" href="mcn_style.css">
+    <link rel="stylesheet" href="theme_clair.css">
+    <link rel="stylesheet" href="style_header.css">
+    <link rel="stylesheet" href="style_footer.css">
+    <link rel="stylesheet" href="patrimoine_style.css">
+</head>
+<body>
+
+    <header class="mcn-header">
+        <div class="container header-flex">
+            <div class="mcn-logo-block">
+                <img src="logo_MCN_original.png" alt="Logo MCN">
+            </div>
+            <nav class="nav-right">
+                <div class="lang-switch">
+                    <button class="lang-btn" onclick="traduire('fr')" title="Français">🇫🇷</button>
+                    <button class="lang-btn" onclick="traduire('en')" title="English">🇬🇧</button>
+                    <button class="lang-btn" onclick="traduire('hi')" title="Hindi">🇮🇳</button>
+                </div>
+                <a href="login.html" class="mcn-button" style="padding: 10px 20px; font-size: 0.9rem; margin-left: 15px;">Connexion</a>
+                <a href="index.html" class="mcn-back-btn" style="margin-left: 15px;">Menu Principal</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container patrimoine-container">
+        
+        <section class="intro-block">
+            <h1>PATRIMOINE ET CONSERVATION</h1>
+            <p>Le Taj Mahal, bien plus qu'un chef-d'œuvre architectural, est un témoin fragile de l'histoire. De sa construction à nos jours, sa préservation représente un défi constant mêlant enjeux environnementaux, politiques et culturels.</p>
+        </section>
+
+        <section>
+            <h2 class="section-heading"><span class="text-to-type">HISTORIQUE DE LA PRÉSERVATION</span></h2>
+            
+            <div class="patrimoine-grid">
+                <div class="patrimoine-card">
+                    <h3>LES PREMIERS DOMMAGES</h3>
+                    <p>Au fil des siècles, le Taj Mahal a subi des détériorations importantes. Celles-ci furent causées par la <span class="text-orange">négligence</span> successive des administrateurs, les effets dévastateurs des guerres régionales, mais également par l'érosion naturelle due au climat subtropical et à la mousson.</p>
+                </div>
+
+                <div class="patrimoine-card">
+                    <h3>LA RESTAURATION BRITANNIQUE</h3>
+                    <p>Un tournant majeur dans la conservation du site a eu lieu durant la période britannique (XIXe siècle). Sous l'impulsion de Lord Curzon, vice-roi des Indes, un vaste projet de restauration fut entrepris pour sauver le monument de la ruine, redéfinissant notamment les jardins selon une esthétique plus "anglaise" qui perdure en partie aujourd'hui.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-heading"><span class="text-to-type">PROTECTION MODERNE ET UNESCO</span></h2>
+            
+            <div class="patrimoine-grid single-col">
+                <div class="patrimoine-card">
+                    <p style="margin-bottom: 15px;">Depuis l'indépendance de l'Inde en 1947, le Taj Mahal est devenu un symbole national incontournable. Sa protection s'est intensifiée face aux menaces de la modernité.</p>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1983 - Classement UNESCO</div>
+                        <p>Le monument est inscrit au patrimoine mondial de l'UNESCO, reconnu comme "le joyau de l'art musulman en Inde".</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1996 - Taj Trapezium Zone (TTZ)</div>
+                        <p>Face au jaunissement du marbre causé par les pluies acides et la pollution atmosphérique, la Cour Suprême de l'Inde interdit les industries polluantes dans une zone définie autour du monument (la TTZ).</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">2003 - Le Corridor Héritage</div>
+                        <p>Abandon du projet controversé "Taj Heritage Corridor". Ce projet commercial menaçait l'intégrité structurelle et visuelle du site entre le fort d'Agra et le Taj Mahal. Son annulation marque une victoire pour la conservation du site.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-heading"><span class="text-to-type">DÉFIS CONTEMPORAINS</span></h2>
+            
+            <div class="patrimoine-grid" style="margin-bottom: 0;">
+                <div class="patrimoine-card">
+                    <h3>LA POLLUTION</h3>
+                    <p>Malgré la zone de protection (TTZ), la pollution de l'air et celle du fleuve Yamuna restent des menaces critiques. Les insectes attirés par les eaux polluées du fleuve tachent régulièrement le marbre, nécessitant des nettoyages à l'argile qui, à terme, peuvent fragiliser la pierre.</p>
+                </div>
+
+                <div class="patrimoine-card">
+                    <h3>CONTEXTE POLITIQUE</h3>
+                    <p>Aujourd'hui, le site se trouve au cœur de débats identitaires. Son origine moghole (musulmane) est parfois contestée ou minimisée par certains courants politiques, créant des tensions autour de la narration historique présentée aux visiteurs.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script>
+        fetch('footer.html')
+            .then(res => res.text())
+            .then(data => document.getElementById('footer-container').innerHTML = data);
+
+        const titlesToType = document.querySelectorAll('.text-to-type');
+        const observerTyping = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting && !entry.target.dataset.typed) {
+                    entry.target.dataset.typed = "true";
+                    let text = entry.target.getAttribute('data-text');
+                    entry.target.textContent = '';
+                    
+                    const cursor = document.createElement('span');
+                    cursor.classList.add('cursor');
+                    cursor.innerHTML = '&nbsp;';
+                    entry.target.parentNode.appendChild(cursor);
+
+                    let i = 0;
+                    let timer = setInterval(() => {
+                        if(i < text.length) {
+                            entry.target.textContent += text.charAt(i);
+                            i++;
+                        } else {
+                            clearInterval(timer);
+                            setTimeout(() => cursor.remove(), 2000);
+                        }
+                    }, 40);
+                }
+            });
+        }, { threshold: 0.8 });
+
+        titlesToType.forEach(t => {
+            t.setAttribute('data-text', t.textContent.trim());
+            t.textContent = ''; 
+            observerTyping.observe(t);
+        });
+    </script>
+    <script src="traduction.js"></script>
+</body>
+</html>

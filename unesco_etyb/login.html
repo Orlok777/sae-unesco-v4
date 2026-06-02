@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCN - Connexion</title>
+    <link rel="stylesheet" href="mcn_style.css">
+    <link rel="stylesheet" href="theme_clair.css">
+    <link rel="stylesheet" href="style_header.css">
+    <link rel="stylesheet" href="style_login.css">
+</head>
+<body>
+
+    <header class="mcn-header">
+        <div class="container header-flex">
+            <div class="mcn-logo-block">
+                <img src="logo_MCN_original.png" alt="Logo MCN">
+            </div>
+            <nav class="nav-right">
+                <div class="lang-switch">
+                    <button class="lang-btn" onclick="traduire('fr')" title="Français">🇫🇷</button>
+                    <button class="lang-btn" onclick="traduire('en')" title="English">🇬🇧</button>
+                    <button class="lang-btn" onclick="traduire('hi')" title="Hindi">🇮🇳</button>
+                </div>
+                <a href="index.html" class="mcn-back-btn" style="margin-left: 15px;">Menu Principal</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="login-container">
+        <div class="auth-card">
+            
+            <div class="auth-toggle">
+                <button class="toggle-btn active" onclick="switchForm('login')">Connexion</button>
+                <button class="toggle-btn" onclick="switchForm('register')">Inscription</button>
+            </div>
+
+            <form id="form-login" class="auth-form active">
+                <h2>Bienvenue</h2>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Votre adresse email" required>
+                </div>
+                <div class="input-group">
+                    <label>Mot de passe</label>
+                    <input type="password" placeholder="Votre mot de passe" required>
+                </div>
+                <button type="submit" class="mcn-button full-width">Se connecter</button>
+                <a href="#" class="forgot-pwd">Mot de passe oublié ?</a>
+            </form>
+
+            <form id="form-register" class="auth-form">
+                <h2>Créer un compte</h2>
+                <div class="input-group">
+                    <label>Nom d'utilisateur</label>
+                    <input type="text" placeholder="Comment doit-on vous appeler ?" required>
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Votre adresse email" required>
+                </div>
+                <div class="input-group">
+                    <label>Mot de passe</label>
+                    <input type="password" placeholder="Choisissez un mot de passe" required>
+                </div>
+                <button type="submit" class="mcn-button full-width">S'inscrire</button>
+            </form>
+
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+    <script>
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => { document.getElementById('footer-container').innerHTML = data; });
+
+        function switchForm(formType) {
+            const loginForm = document.getElementById('form-login');
+            const registerForm = document.getElementById('form-register');
+            const btns = document.querySelectorAll('.toggle-btn');
+
+            btns.forEach(btn => btn.classList.remove('active'));
+
+            if(formType === 'login') {
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+                btns[0].classList.add('active');
+            } else {
+                loginForm.classList.remove('active');
+                registerForm.classList.add('active');
+                btns[1].classList.add('active');
+            }
+        }
+    </script>
+    <script src="traduction.js"></script>
+</body>
+</html>

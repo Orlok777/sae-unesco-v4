@@ -1,0 +1,110 @@
+/* style pour la page de connexion */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 40px 20px;
+}
+
+.auth-card {
+    background-color: var(--mcn-bg-accent);
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.auth-toggle {
+    display: flex;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #eeeeee;
+}
+
+.toggle-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 15px;
+    font-family: "Dyno", sans-serif;
+    font-size: 1.1rem;
+    color: var(--mcn-text-muted);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+}
+
+.toggle-btn.active {
+    color: var(--mcn-orange);
+    border-bottom: 3px solid var(--mcn-orange);
+}
+
+.auth-form {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+.auth-form h2 {
+    color: var(--mcn-white);
+    border: none;
+    padding: 0;
+    margin-top: 0;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--mcn-text-muted);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    font-family: "Cicle", sans-serif;
+    font-size: 1.1rem;
+    background-color: #f9f9f9;
+    color: var(--mcn-white);
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--mcn-orange);
+    background-color: #ffffff;
+}
+
+.full-width {
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.forgot-pwd {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: var(--mcn-text-muted);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

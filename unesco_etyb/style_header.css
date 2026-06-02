@@ -1,0 +1,84 @@
+/* style global de l en tete */
+.mcn-header {
+    position: relative; 
+    background-color: #f4f1ea !important; /* couleur beige marbre du taj mahal */
+    padding: 15px 0;
+    border-bottom: 2px solid var(--mcn-orange);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+}
+
+/* alignement des elements a l interieur */
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* style du logo */
+.mcn-logo-block img {
+    height: 50px;
+    width: auto;
+    display: block;
+}
+
+/* zone droite avec les drapeaux et les boutons */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* separateur et conteneur des drapeaux */
+.lang-switch {
+    display: flex;
+    gap: 15px;
+    border-right: 2px solid #dddddd;
+    padding-right: 20px;
+}
+
+/* apparence des drapeaux */
+.lang-btn {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    padding: 0;
+    filter: grayscale(60%);
+}
+
+.lang-btn:hover {
+    transform: scale(1.2);
+    filter: grayscale(0%);
+}
+
+/* style des boutons de navigation (menu principal, connexion) */
+.mcn-back-btn, .mcn-button {
+    text-decoration: none;
+    font-family: sans-serif;
+    font-weight: bold;
+    color: #ffffff !important;
+    background-color: #e65100 !important; /* on force la couleur orange vif partout */
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.mcn-back-btn:hover, .mcn-button:hover {
+    background-color: #b7410e !important; /* couleur un peu plus foncee quand on passe la souris */
+}
+
+/* on cache les elements visuels de google translate */
+.goog-te-banner-frame.skiptranslate { display: none !important; }
+body { top: 0px !important; }
+.goog-tooltip { display: none !important; }
+.goog-text-highlight { background-color: transparent !important; border: none !important; box-shadow: none !important; }
+#goog-gt-tt { display: none !important; }
